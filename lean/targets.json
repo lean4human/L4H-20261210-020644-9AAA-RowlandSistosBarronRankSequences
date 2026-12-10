@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020644-9AAA-RowlandSistosBarronRankSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal{C}$ be the set of constant-recursive integer sequences $s\\colon\\mathbb{N}\\to\\mathbb{Z}$. The rank sequence of $s\\in\\mathcal{C}$ is $R_s(M)=\\operatorname{rank}((s(n)^M)_{n\\ge 0})$ for every positive integer $M$. The conjecture asserts that for every integer $r\\ge 1$, the set\n\n$$\\{R_s\\mid s\\in\\mathcal{C},\\ \\operatorname{rank}(s)=r\\}$$\n\nis finite.",
+          "title": "Rowland–Sistos Barrón’s finiteness conjecture for rank sequences",
+          "value": "The conjecture asks whether fixing the minimal recurrence order bounds the number of distinct sequences of ranks of all termwise powers."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal{C}$ 为所有常系数递推整数序列 $s\\colon\\mathbb{N}\\to\\mathbb{Z}$ 的集合。对于 $s\\in\\mathcal{C}$，其秩序列在每个正整数 $M$ 处的取值为 $R_s(M)=\\operatorname{rank}((s(n)^M)_{n\\ge 0})$。猜想断言，对每个整数 $r\\ge 1$，集合\n\n$$\\{R_s\\mid s\\in\\mathcal{C},\\ \\operatorname{rank}(s)=r\\}$$\n\n是有限的。",
+          "title": "Rowland 与 Sistos Barrón 的秩序列有限性猜想",
+          "value": "此猜想考察固定最小递推阶数能否限制所有逐项幂所形成的不同秩序列的数量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Rowland",
+          "Jesús Sistos Barrón"
+        ],
+        "locator": "§1, printed and PDF p. 2, the paragraph beginning “In this paper, we also initiate the study,” specifically “For each r ≥ 1, we conjecture that there are only finitely many rank sequences”.",
+        "path": "README.md",
+        "prior_credit": "Rowland and Sistos Barrón proposed finiteness for every positive initial rank. TrureTuring’s fixed Lean result refutes it by establishing infinitely many rank sequences at initial rank three under the rational tail-recurrence convention.",
+        "revision": "308b6d2bc63dff035d81102856fa381f10262766",
+        "sha256": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b"
+      },
+      "state": "preparing",
+      "target_digest": "9544667b45c7019dbeddc47d4730908ac3e6fc00a80477f9b2f01e5c3c7477f8"
+    }
+  }
 }
