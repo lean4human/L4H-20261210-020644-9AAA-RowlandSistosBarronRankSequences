@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal{C}$ be the set of constant-recursive integer sequences $s\\colon\\mathbb{N}\\to\\mathbb{Z}$.",
+      "id": "integer-sequences",
+      "lean_fragment": "    {R : ℕ+ → ℕ | ∃ s : ℕ → ℤ,\n      RowlandSistosBarronRankSequences.IsConstantRecursive s ∧\n      RowlandSistosBarronRankSequences.rank s = r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A recurrence of positive order $d$ uses constants $c_0,\\ldots,c_{d-1}\\in\\mathbb{Q}$ with $c_0\\ne 0$ and satisfies $s(n+d)=\\sum_{j=0}^{d-1}c_j s(n+j)$ for every $n\\ge N$ for some $N\\ge 0$.",
+      "id": "tail-recurrence",
+      "lean_fragment": "def RowlandSistosBarronRankSequences.HasRecurrence (s : ℕ → ℤ) (r : ℕ) : Prop :=\n  ∃ E : LinearRecurrence ℚ, E.order = r ∧ (∀ h : 0 < E.order, E.coeffs ⟨0, h⟩ ≠ 0) ∧\n    ∃ N : ℕ, E.IsSolution fun n => (s (n + N) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Order $0$ describes an eventually zero sequence.",
+      "id": "order-zero",
+      "lean_fragment": "  ∃ E : LinearRecurrence ℚ, E.order = r ∧ (∀ h : 0 < E.order, E.coeffs ⟨0, h⟩ ≠ 0) ∧\n    ∃ N : ℕ, E.IsSolution fun n => (s (n + N) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence is constant-recursive if it admits such a recurrence, and its rank is the least admissible order.",
+      "id": "least-order",
+      "lean_fragment": "def RowlandSistosBarronRankSequences.IsConstantRecursive (s : ℕ → ℤ) : Prop :=\n  ∃ r, RowlandSistosBarronRankSequences.HasRecurrence s r\n\nnoncomputable def RowlandSistosBarronRankSequences.rank (s : ℕ → ℤ) : ℕ :=\n  sInf {r | RowlandSistosBarronRankSequences.HasRecurrence s r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank sequence of $s\\in\\mathcal{C}$ is $R_s(M)=\\operatorname{rank}((s(n)^M)_{n\\ge 0})$ for every positive integer $M$.",
+      "id": "positive-powers",
+      "lean_fragment": "noncomputable def RowlandSistosBarronRankSequences.rankSequence (s : ℕ → ℤ) : ℕ+ → ℕ :=\n  fun M => RowlandSistosBarronRankSequences.rank fun n => s n ^ (M : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two rank sequences coincide if they agree at every positive exponent.",
+      "id": "equality-of-rank-sequences",
+      "lean_fragment": "      R = RowlandSistosBarronRankSequences.rankSequence s}.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $r\\ge 1$, the set\n\n$$\\{R_s\\mid s\\in\\mathcal{C},\\ \\operatorname{rank}(s)=r\\}$$\n\nis finite.",
+      "id": "fixed-rank-finiteness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r →\n    {R : ℕ+ → ℕ | ∃ s : ℕ → ℤ,\n      RowlandSistosBarronRankSequences.IsConstantRecursive s ∧\n      RowlandSistosBarronRankSequences.rank s = r ∧\n      R = RowlandSistosBarronRankSequences.rankSequence s}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-308b6d2bc63dff035d81102856fa381f10262766",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the published finiteness conjecture using recurrences with rational coefficients on tails, least recurrence orders, and equality at every positive exponent.",
+      "credit": "Eric Rowland and Jesús Sistos Barrón proposed the conjecture in their January 2025 paper. Trureturing later gave a formal refutation by finding infinitely many distinct rank sequences with initial rank three.",
+      "motivation": "Fix the least recurrence order of an integer sequence and record the least recurrence orders of all its positive termwise powers. The conjecture asks whether only finitely many different full lists can arise for each fixed positive initial order.",
+      "statement": "Let $\\mathcal{C}$ be the set of constant-recursive integer sequences $s\\colon\\mathbb{N}\\to\\mathbb{Z}$. The rank sequence of $s\\in\\mathcal{C}$ is $R_s(M)=\\operatorname{rank}((s(n)^M)_{n\\ge 0})$ for every positive integer $M$. The conjecture asserts that for every integer $r\\ge 1$, the set\n\n$$\\{R_s\\mid s\\in\\mathcal{C},\\ \\operatorname{rank}(s)=r\\}$$\n\nis finite.",
+      "title": "Rowland–Sistos Barrón’s finiteness conjecture for rank sequences"
+    },
+    "zh": {
+      "contribution": "Lean 陈述以有理系数的尾部递推、最小递推阶数以及在每个正指数处取值相等来表达原论文的有限性猜想。",
+      "credit": "Eric Rowland 与 Jesús Sistos Barrón 在二零二五年一月的论文中提出此猜想。Trureturing 后来给出形式化否证，证明初始秩为三时存在无穷多个不同的秩序列。",
+      "motivation": "固定整数序列的最小递推阶数，再记录其每个正整数次逐项幂的最小递推阶数。原作者想知道，对每个固定的正初始秩，这样得到的不同完整秩序列是否只有有限种。",
+      "statement": "设 $\\mathcal{C}$ 为所有常系数递推整数序列 $s\\colon\\mathbb{N}\\to\\mathbb{Z}$ 的集合。对于 $s\\in\\mathcal{C}$，其秩序列在每个正整数 $M$ 处的取值为 $R_s(M)=\\operatorname{rank}((s(n)^M)_{n\\ge 0})$。猜想断言，对每个整数 $r\\ge 1$，集合\n\n$$\\{R_s\\mid s\\in\\mathcal{C},\\ \\operatorname{rank}(s)=r\\}$$\n\n是有限的。",
+      "title": "Rowland 与 Sistos Barrón 的秩序列有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020644-9AAA-RowlandSistosBarronRankSequences",
+  "review_scope": {
+    "boundary_cases": "The recurrence may begin at the initial index. Order zero is reserved for eventually zero sequences, and the outer conjecture begins at initial rank one. The first power is the sequence itself.",
+    "correspondence": {
+      "conclusion": "For each positive initial rank, the set of entire functions recording the ranks of termwise powers at all positive exponents is finite.",
+      "correspondence": "The target quantifies over positive initial orders, uses an existential sequence witness to define the set of realized rank functions, and applies Mathlib set finiteness to that set.",
+      "definitions": "Section Two, page three, gives the eventual constant-coefficient recurrence and defines rank by the least admissible order. The frozen version uses rational coefficients and explicitly handles the eventually zero case.",
+      "hypotheses": "Each witness is an integer sequence on nonnegative indices that satisfies a recurrence on some tail, with a nonzero first coefficient at positive order, and has the specified positive initial rank.",
+      "reviewer": "site-review-uHspiyfAtxzS24hcyJ7XnS_VvSLT5L2s3qy4NlhHsIc",
+      "scope": "The statement follows the original unrestricted finiteness conjecture, including general and particular rank sequences. The adjacent enumeration interest and the later eventual-behavior conjectures have separate source coordinates.",
+      "source_statement": "The original conjecture is in Section One, page two, in the paragraph introducing rank sequences. It asserts finiteness for each positive initial rank over constant-recursive integer sequences."
+    },
+    "dependencies": "Mathlib supplies linear recurrences and the set of rank functions in the target. The original paper establishes closure under termwise products on page five. The fixed Trureturing result provides the subsequent refutation.",
+    "domains": "The sequence indices and recurrence orders are natural numbers. Sequence values are integers, the recurrence coefficients are rational numbers, and exponents are positive natural numbers.",
+    "nonvacuity": "The constant-one sequence realizes rank one, and the paper gives constructions from distinct prime roots for higher initial ranks. The fixed formal refutation produces infinitely many rank functions at initial rank three.",
+    "preparer": "site-publication-308b6d2bc63dff035d81102856fa381f10262766",
+    "reviewer": "site-review-uHspiyfAtxzS24hcyJ7XnS_VvSLT5L2s3qy4NlhHsIc",
+    "source_sha256": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b",
+    "target_digest": "9544667b45c7019dbeddc47d4730908ac3e6fc00a80477f9b2f01e5c3c7477f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Rowland",
+      "Jesús Sistos Barrón"
+    ],
+    "locator": "§1, printed and PDF p. 2, the paragraph beginning “In this paper, we also initiate the study,” specifically “For each r ≥ 1, we conjecture that there are only finitely many rank sequences”.",
+    "path": "README.md",
+    "prior_credit": "Rowland and Sistos Barrón proposed finiteness for every positive initial rank. TrureTuring’s fixed Lean result refutes it by establishing infinitely many rank sequences at initial rank three under the rational tail-recurrence convention.",
+    "revision": "308b6d2bc63dff035d81102856fa381f10262766",
+    "sha256": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b"
+  },
+  "source_digest": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b",
+  "sources": {
+    "README.md": {
+      "sha256": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef RowlandSistosBarronRankSequences.HasRecurrence (s : ℕ → ℤ) (r : ℕ) : Prop :=\n  ∃ E : LinearRecurrence ℚ, E.order = r ∧ (∀ h : 0 < E.order, E.coeffs ⟨0, h⟩ ≠ 0) ∧\n    ∃ N : ℕ, E.IsSolution fun n => (s (n + N) : ℚ)\n\ndef RowlandSistosBarronRankSequences.IsConstantRecursive (s : ℕ → ℤ) : Prop :=\n  ∃ r, RowlandSistosBarronRankSequences.HasRecurrence s r\n\nnoncomputable def RowlandSistosBarronRankSequences.rank (s : ℕ → ℤ) : ℕ :=\n  sInf {r | RowlandSistosBarronRankSequences.HasRecurrence s r}\n\nnoncomputable def RowlandSistosBarronRankSequences.rankSequence (s : ℕ → ℤ) : ℕ+ → ℕ :=\n  fun M => RowlandSistosBarronRankSequences.rank fun n => s n ^ (M : ℕ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r →\n    {R : ℕ+ → ℕ | ∃ s : ℕ → ℤ,\n      RowlandSistosBarronRankSequences.IsConstantRecursive s ∧\n      RowlandSistosBarronRankSequences.rank s = r ∧\n      R = RowlandSistosBarronRankSequences.rankSequence s}.Finite\n",
+    "state": "preparing",
+    "target_digest": "9544667b45c7019dbeddc47d4730908ac3e6fc00a80477f9b2f01e5c3c7477f8"
+  },
+  "target_id": "proposition"
+}

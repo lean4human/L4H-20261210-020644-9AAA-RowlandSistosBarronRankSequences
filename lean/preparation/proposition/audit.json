@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence may have arbitrary initial terms before the tail on which its recurrence begins.",
+      "clause": "integer-sequences",
+      "conclusion": "The membership condition takes the rank functions realized by witnesses in this class at the fixed initial rank.",
+      "definitions": "The witness type consists of integer-valued functions on the naturals, exactly the sequences with nonnegative indices in the manuscript.",
+      "dependencies": "The witness uses Mathlib natural numbers and integers. The recurrence operates after the integer terms are cast to the rationals.",
+      "hypotheses": "The witness must admit a constant-coefficient recurrence on a tail, through the separate constant-recursive predicate.",
+      "nonvacuity": "The constant sequence with all terms one belongs to the witness class and realizes an eligible rank function.",
+      "quantifiers": "For each realized rank function, the target quantifies existentially over a sequence indexed by every natural number.",
+      "scope_and_credit": "Rowland and Sistos Barrón define the rank sequences of constant-recursive integer sequences on page two of their first version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold of zero checks the entire sequence. The coefficient at index zero exists only at positive order.",
+      "clause": "tail-recurrence",
+      "conclusion": "Applying the recurrence to the shifted sequence gives the displayed sum at precisely the original indices at or above the threshold.",
+      "definitions": "The recurrence is a rational linear recurrence of the declared order whose coefficient at index zero is nonzero at positive order.",
+      "dependencies": "For integer terms, the rows of the tail equations span a finite-dimensional rational space. A finite rational basis preserves the equations. A complex solution with nonzero first coefficient gives a rational solution with nonzero first coefficient by row reduction.",
+      "hypotheses": "The coefficients and threshold are fixed while the natural argument of the shifted solution varies over its full domain.",
+      "nonvacuity": "The sequence with constant term one satisfies the order-one recurrence with coefficient one and threshold zero.",
+      "quantifiers": "For a given sequence and order there must be one coefficient tuple and one natural threshold valid for all subsequent indices.",
+      "scope_and_credit": "Page three gives the fixed-coefficient tail recurrence. The rational realization is the convention documented for the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer conjecture starts at initial rank one. Every positive power of an eventually zero sequence is eventually zero as well.",
+      "clause": "order-zero",
+      "conclusion": "An order-zero recurrence is satisfied precisely when the integer sequence is eventually zero.",
+      "definitions": "At order zero the coefficient vector is empty and its sum in the solution equation is zero.",
+      "dependencies": "Mathlib supplies the empty indexed sum and the solution equation, and integer coercion to the rationals preserves the zero test.",
+      "hypotheses": "The condition on the first coefficient is guarded by positivity of the order, so the zero-order case imposes just the tail equation.",
+      "nonvacuity": "The zero function satisfies the empty recurrence at threshold zero. The constant-one function has no identically zero tail.",
+      "quantifiers": "The target admits zero as a recurrence order and quantifies over the tail indices after an existential natural threshold.",
+      "scope_and_credit": "The frozen definition spells out the zero-order convention. With positive orders only, eventual-zero sequences would contribute the constant-one rank function already realized at rank one, with no change to the conjectured finiteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-set infimum used by the total Lean definition does not admit any sequence witness because the witness must be constant-recursive.",
+      "clause": "least-order",
+      "conclusion": "The witness enters the set at exactly its least recurrence order.",
+      "definitions": "The rank is the natural-number infimum of the orders for which the recurrence predicate holds.",
+      "dependencies": "The rank uses the natural-number infimum on a predicate set along with the preceding existential recurrence condition.",
+      "hypotheses": "The target explicitly requires that each sequence witness has an admissible recurrence before interpreting its rank as a minimum.",
+      "nonvacuity": "Any exhibited recurrence makes the order set nonempty, and well-ordering of the naturals gives a least order.",
+      "quantifiers": "A sequence is constant-recursive if at least one natural recurrence order is admissible. The minimum ranges over every admissible order.",
+      "scope_and_credit": "The authors define rank as the size of the minimal recurrence on page three. The target uses that size for the initial rank and the ranks of powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is included and gives the original sequence. The positive-natural domain starts at one.",
+      "clause": "positive-powers",
+      "conclusion": "The first function value is the original rank and each later value is the rank of the corresponding termwise power.",
+      "definitions": "Each value is the least recurrence order of the integer sequence obtained by raising every term to the same exponent.",
+      "dependencies": "Page five Theorem 2.3 gives termwise product closure. Iterating it for positive powers and realizing the recurrences rationally makes each rank meaningful.",
+      "hypotheses": "The original sequence is constant-recursive, so each positive power remains constant-recursive under termwise product closure.",
+      "nonvacuity": "For the constant-one sequence every positive power is again constant one, with least recurrence order one.",
+      "quantifiers": "The rank function has one value for each positive natural exponent, and the inner sequence has one value for every natural index.",
+      "scope_and_credit": "The positive-power definition appears on page two of the original paper. It applies uniformly to general and particular rank sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A difference at exponent one or at any later single exponent suffices to distinguish two rank functions.",
+      "clause": "equality-of-rank-sequences",
+      "conclusion": "Two witnesses that yield the same value at every positive exponent contribute one element to the set.",
+      "definitions": "A rank sequence is represented by a function with positive natural input and natural output. Lean function extensionality gives the reverse implication.",
+      "dependencies": "The characterization uses ordinary equality of functions and function extensionality on the positive naturals.",
+      "hypotheses": "The equality compares the entire rank function of the qualifying sequence witness with the set element.",
+      "nonvacuity": "Identical witnesses give equality by reflexivity. A single differing function value yields distinct set elements.",
+      "quantifiers": "The equality in the membership condition implies agreement for every positive exponent by function application.",
+      "scope_and_credit": "Page two defines sequences indexed by every positive exponent. Page fifteen uses eventual behavior for a separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one is included and rank zero is outside the assertion. The formal refutation specializes the universal quantifier to initial rank three.",
+      "clause": "fixed-rank-finiteness",
+      "conclusion": "Set finiteness is asserted for every fixed positive initial rank, exactly the direction of the published conjecture.",
+      "definitions": "The set consists of the actual rank functions obtained from constant-recursive integer sequences of the prescribed least order.",
+      "dependencies": "The set uses equality on entire functions. Its finiteness uses Mathlib, and the separate earlier Trureturing solution is a negation of the entire universal statement.",
+      "hypotheses": "The only outer condition is positivity of the initial rank. Membership restricts the sequence by constant-recursiveness and equality to that rank.",
+      "nonvacuity": "The paper exhibits recurrences of each positive rank using distinct prime roots. The fixed formal refutation supplies infinitely many realized functions at rank three.",
+      "quantifiers": "The outer quantifier covers every positive initial rank, with a separate realized function set for each rank.",
+      "scope_and_credit": "Eric Rowland and Jesús Sistos Barrón proposed the conjecture in 2025. Trureturing supplied the later formal refutation. The broader enumeration question has its own source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d16d9dcea7189dc16ecd6ee4fad2c3cb763118f4f100e77c90861379c1bddac",
+  "repository": "lean4human/L4H-20261210-020644-9AAA-RowlandSistosBarronRankSequences",
+  "reviewer_operation": "site-review-uHspiyfAtxzS24hcyJ7XnS_VvSLT5L2s3qy4NlhHsIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two of arXiv version one gives the complete fixed-rank finiteness statement and the rank functions indexed by positive exponents. Page three supplies the recurrence and least-order definitions, and page five gives product closure. The clauses cover the sequence domain, the eventual recurrence, zero order, the least admissible order, ranks of positive pointwise powers, equality of the whole functions, and the universal finite-set assertion. The authors separately discuss enumerating the functions and studying subclasses in later sections. The fixed Trureturing result refutes the entire finiteness statement at initial rank three.",
+  "source_digest": "e9125a163a32dab755bb27faf3662959315042e38416f648b96e2ac5df49823b",
+  "target_id": "proposition"
+}
